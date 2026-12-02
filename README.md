@@ -1,12 +1,33 @@
-# Trabalho Final - Árvore Rubro-Negra (42 School Style)
+# Trabalho Final - Árvore Rubro-Negra (Árvore Flamenguista)
 
-Implementação modular em C (`-Wall -Wextra -Werror -std=c11`) seguindo a arquitetura e organização da **42 School**.
+**Autores:**
+* Isabella Ribeiro Conti de Freitas — 2026001463
+* Felipe de Oliveira Varga — 2026002200
+
+**Disciplina:** Algoritmos e Programação I (STCO01) — Bacharelado em Sistemas de Informação (UNIFEI)  
+**Professor:** Sávio S. Dias[cite: 1]
+
+---
+
+## Sobre o Projeto
+
+Implementação modular em **C puro (`C11`)** de uma **Árvore Rubro-Negra** auto-balanceada (`struct NoFLA`), garantindo complexidade $O(\log n)$ no pior caso para inserção, busca e remoção, além de persistência em arquivo binário e suíte automatizada de testes e benchmarks comparativos contra uma Árvore Binária de Busca (ABB) simples[cite: 1, 2, 3].
+
+### Funcionalidades Implementadas
+* **Operações Fundamentais:** Inserção com balanceamento (recoloração e rotações), busca, remoção com rebalanceamento (casos 1 a 4), mínimo, máximo, altura e contagem de nós.
+* **Visualização:** Percurso em-ordem (crescente) e exibição hierárquica indentada indicando a cor de cada nó (`[V]` para Vermelho e `[P]` para Preto).
+* **Auditoria das 5 Propriedades:** Verificação automática de cores, raiz preta, folhas `NULL` pretas, ausência de nós vermelhos consecutivos, igualdade de altura negra em todos os caminhos e integridade dos ponteiros `pai`[cite: 1, 2].
+* **Persistência Binária:** Serialização e desserialização em pré-ordem com marcador `-1` para ponteiros `NULL` e reconstrução automática dos ponteiros `pai`.
+* **Experimentação Comparativa:** Benchmark automatizado comparando altura, tempo médio por operação (em $\mu\text{s}$), média de rotações por inserção e integridade estrutural entre a Árvore Rubro-Negra e uma ABB comum para $N = 10^3, 10^4, 10^5$ chaves em ordem crescente e decrescente[cite: 3].
+
+---
 
 ## Arquitetura do Projeto
+
 ```text
 .
 ├── includes/
-│   ├── rbtree.h           # Protótipos e structs (t_no_fla, t_arvore_fla, t_cor)
+│   ├── rbtree.h           # Protótipos e structs (NoFLA, Cor, t_arvore_fla)
 │   └── abb.h              # Protótipos da ABB iterativa de comparação
 ├── srcs/
 │   ├── rbtree/
@@ -21,16 +42,7 @@ Implementação modular em C (`-Wall -Wextra -Werror -std=c11`) seguindo a arqui
 │   ├── abb/
 │   │   └── abb.c           # Árvore Binária de Busca simples iterativa
 │   └── menu/
-│       └── main.c          # Menu interativo padronizado (0 a 10)
+│       └── main.c          # Menu interativo padronizado (opções 0 a 10)
 ├── tests/
 │   └── testes.c            # Suíte visual de testes e benchmark (Seções 7 e 8)
 └── Makefile                # Regras all, clean, fclean, re, run, bench
-```
-
-## Como Compilar e Executar
-```bash
-make          # Compila ./menu e ./testes com -Wall -Wextra -Werror
-./testes      # Roda os testes visuais e os experimentos obrigatórios
-./menu        # Abre o menu interativo
-make fclean   # Remove objetos e binários
-```
